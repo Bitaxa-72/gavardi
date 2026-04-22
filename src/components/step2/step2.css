@@ -49,6 +49,7 @@
   color: #1d4ed8;
   font-size: 14px;
   font-weight: 700;
+  line-height: 1.5;
 }
 
 .step2__grid {
@@ -180,6 +181,12 @@
 
   .step2__lead {
     font-size: 17px;
+  }
+
+  .step2__selection {
+    display: flex;
+    width: 100%;
+    border-radius: 20px;
   }
 
   .step2-card {

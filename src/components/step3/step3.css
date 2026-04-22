@@ -179,6 +179,7 @@
   font-size: 15px;
   font-weight: 800;
   text-decoration: none;
+  text-align: center;
 }
 
 .step3-form__submit {
@@ -291,5 +292,15 @@
 
   .step3__lead {
     font-size: 17px;
+  }
+
+  .step3-success__actions {
+    flex-direction: column;
+  }
+
+  .step3-form__submit,
+  .step3-success__button,
+  .step3-success__link {
+    width: 100%;
   }
 }

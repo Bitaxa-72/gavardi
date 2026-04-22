@@ -105,6 +105,7 @@
   font-size: 28px;
   font-weight: 800;
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .contacts-card__text {
@@ -175,5 +176,13 @@
 
   .contacts__meta {
     justify-content: flex-start;
+  }
+
+  .contacts-card {
+    min-height: auto;
+  }
+
+  .contacts-card__value {
+    font-size: 24px;
   }
 }
