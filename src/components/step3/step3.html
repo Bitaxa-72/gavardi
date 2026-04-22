@@ -1,0 +1,80 @@
+<section class="step3" id="request" data-step3>
+  <div class="step3__inner">
+    <div class="step3__intro">
+      <div class="step3__kicker">Шаг 3</div>
+      <h2 class="step3__title">Оставьте заявку</h2>
+      <p class="step3__lead">
+        Заполните форму, укажите номер телефона или удобный для связи мессенджер ,мы свяжемся с вами в ближайшее время
+      </p>
+      <div class="step3__summary" data-step3-summary>
+        <div class="step3__summary-item">
+          <span class="step3__summary-label">Услуга</span>
+          <span class="step3__summary-value" data-summary-service>Не выбрано</span>
+        </div>
+        <div class="step3__summary-item">
+          <span class="step3__summary-label">Инструмент</span>
+          <span class="step3__summary-value" data-summary-tool>Не выбрано</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="step3-form" data-step3-form novalidate>
+      <input type="hidden" name="selected_service" data-selected-service />
+      <input type="hidden" name="selected_tool" data-selected-tool />
+
+      <div class="step3-form__grid">
+        <label class="step3-field">
+          <span class="step3-field__label">Имя</span>
+          <input id="name" name="name" type="text" placeholder="Ваше имя" required />
+        </label>
+
+        <label class="step3-field">
+          <span class="step3-field__label">Email</span>
+          <input id="email" name="email" type="email" placeholder="example@mail.ru" required />
+        </label>
+
+        <label class="step3-field">
+          <span class="step3-field__label">Телефон</span>
+          <input id="phone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" />
+        </label>
+
+        <label class="step3-field">
+          <span class="step3-field__label">Удобный мессенджер</span>
+          <input id="messenger" name="messenger" type="text" placeholder="Telegram / WhatsApp / VK / MAX" />
+        </label>
+      </div>
+
+      <p class="step3-form__hint" data-contact-error hidden>Укажите телефон или удобный мессенджер для связи.</p>
+
+      <label class="step3-checkbox">
+        <input type="checkbox" name="agreement" required />
+        <span class="step3-checkbox__box" aria-hidden="true"></span>
+        <span class="step3-checkbox__text">Я согласен на обработку персональных данных</span>
+      </label>
+
+      <button class="step3-form__submit" type="submit">Отправить заявку</button>
+    </form>
+
+    <div class="step3-success" data-step3-success hidden>
+      <div class="step3-success__kicker">Заявка отправлена</div>
+      <h3 class="step3-success__title">Спасибо, мы получили ваши данные</h3>
+      <p class="step3-success__text">
+        Команда GAVARDI свяжется с вами по указанному контакту. Если имеются вопросы, вы можете перейти к контактам.
+      </p>
+      <div class="step3-success__summary">
+        <div class="step3-success__summary-item">
+          <span>Услуга</span>
+          <strong data-success-service>Не выбрано</strong>
+        </div>
+        <div class="step3-success__summary-item">
+          <span>Инструмент</span>
+          <strong data-success-tool>Не выбрано</strong>
+        </div>
+      </div>
+      <div class="step3-success__actions">
+        <a class="step3-success__link" href="#contacts">Перейти к контактам</a>
+        <button class="step3-success__button" type="button" data-step3-reset>Оформить еще одну заявку</button>
+      </div>
+    </div>
+  </div>
+</section>
