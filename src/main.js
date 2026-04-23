@@ -32,104 +32,12 @@ load('#step3-slot', step3Template);
 load('#contacts-slot', contactsTemplate);
 
 function initThemeSwitcher() {
-  const themes = [
-    {
-      id: 'ocean',
-      label: 'Вариант 1',
-      swatches: ['#0f2749', '#1162a9', '#dbeafe'],
-    },
-    {
-      id: 'sand',
-      label: 'Вариант 2',
-      swatches: ['#7c2d12', '#ea580c', '#fb923c'],
-    },
-    {
-      id: 'forest',
-      label: 'Вариант 3',
-      swatches: ['#14532d', '#16a34a', '#bef264'],
-    },
-    {
-      id: 'graphite',
-      label: 'Вариант 4',
-      swatches: ['#18181b', '#3f3f46', '#dc2626'],
-    },
-    {
-      id: 'ocean-contrast',
-      label: 'Вариант 5',
-      swatches: ['#0a2244', '#0f5fa5', '#f59e0b'],
-    },
-  ];
-
+  const fixedTheme = 'forest';
   const storageKey = 'gavardi-theme';
   const root = document.documentElement;
-  const savedTheme = window.localStorage.getItem(storageKey);
-  const initialTheme = themes.some((theme) => theme.id === savedTheme) ? savedTheme : 'ocean';
 
-  const switcher = document.createElement('aside');
-  switcher.className = 'theme-switcher';
-  switcher.innerHTML = `
-    <button class="theme-switcher__toggle" type="button" data-theme-toggle aria-expanded="false">
-      <span class="theme-switcher__toggle-label">Варианты</span>
-      <span class="theme-switcher__toggle-icon">▾</span>
-    </button>
-    <div class="theme-switcher__panel" data-theme-panel>
-      <div class="theme-switcher__title">Варианты</div>
-      <p class="theme-switcher__text">Можно быстро переключать и смотреть, где контраст и читаемость лучше.</p>
-      <div class="theme-switcher__list">
-        ${themes
-          .map(
-            (theme) => `
-              <button class="theme-switcher__option" type="button" data-theme-option="${theme.id}">
-                <span class="theme-switcher__swatches">
-                  ${theme.swatches
-                    .map((color) => `<span class="theme-switcher__swatch" style="background:${color}"></span>`)
-                    .join('')}
-                </span>
-                <span class="theme-switcher__label">${theme.label}</span>
-                <span class="theme-switcher__tick">Выбрано</span>
-              </button>
-            `
-          )
-          .join('')}
-      </div>
-    </div>
-  `;
-
-  const toggleButton = switcher.querySelector('[data-theme-toggle]');
-
-  const applyTheme = (themeId) => {
-    root.dataset.theme = themeId;
-    window.localStorage.setItem(storageKey, themeId);
-
-    switcher.querySelectorAll('[data-theme-option]').forEach((button) => {
-      button.classList.toggle('is-active', button.getAttribute('data-theme-option') === themeId);
-    });
-  };
-
-  switcher.addEventListener('click', (event) => {
-    const toggle = event.target.closest('[data-theme-toggle]');
-    const button = event.target.closest('[data-theme-option]');
-
-    if (toggle) {
-      const isExpanded = switcher.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', String(isExpanded));
-      return;
-    }
-
-    if (!button) {
-      return;
-    }
-
-    applyTheme(button.getAttribute('data-theme-option'));
-
-    if (window.innerWidth <= 760 && toggleButton) {
-      switcher.classList.remove('is-open');
-      toggleButton.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  document.body.append(switcher);
-  applyTheme(initialTheme);
+  root.dataset.theme = fixedTheme;
+  window.localStorage.setItem(storageKey, fixedTheme);
 }
 
 function initAnchorOffset() {
@@ -310,42 +218,130 @@ function initStep3() {
   const contactInputs = Array.from(form.querySelectorAll('[data-contact-card] input[type="checkbox"]'));
   const contactMethodError = form.querySelector('[data-contact-method-error]');
   const contactValueError = form.querySelector('[data-contact-value-error]');
-  const contactValueWrap = form.querySelector('[data-contact-value-wrap]');
-  const contactValueLabel = form.querySelector('[data-contact-value-label]');
-  const contactValueInput = form.querySelector('[data-contact-value-input]');
+  const contactFields = form.querySelector('[data-contact-fields]');
   const selectedContactMethodInput = form.querySelector('[data-selected-contact-method]');
   const resetButton = success.querySelector('[data-step3-reset]');
   const selectedServiceInput = form.querySelector('[data-selected-service]');
   const selectedToolInput = form.querySelector('[data-selected-tool]');
 
   const contactFieldConfig = {
-    Телефон: {
+    phone: {
+      title: 'Телефон',
       label: 'Номер телефона',
       placeholder: '+7 (999) 123-45-67',
       type: 'tel',
+      inputMode: 'tel',
+      autoComplete: 'tel',
+      pattern: '^\\+?[0-9\\s()-]{10,18}$',
+      invalidMessage: 'Введите корректный номер телефона.',
     },
-    Telegram: {
+    telegram: {
+      title: 'Telegram',
       label: 'Контакт в Telegram',
       placeholder: '@username, номер или ссылка',
       type: 'text',
     },
-    ВКонтакте: {
+    vk: {
+      title: 'ВК',
       label: 'Контакт во ВКонтакте',
       placeholder: 'Ссылка на ваш профиль',
       type: 'text',
     },
-    MAX: {
+    max: {
+      title: 'MAX',
       label: 'Номер телефона для MAX',
       placeholder: '+7 (999) 123-45-67',
       type: 'tel',
+      inputMode: 'tel',
+      autoComplete: 'tel',
+      pattern: '^\\+?[0-9\\s()-]{10,18}$',
+      invalidMessage: 'Для MAX укажите корректный номер телефона.',
     },
   };
 
-  const getSelectedContactMethod = () => contactInputs.find((input) => input.checked)?.value || '';
+  const getSelectedContactMethods = () =>
+    contactInputs.filter((input) => input.checked).map((input) => input.value);
+
+  const getContactFieldInputs = () => Array.from(form.querySelectorAll('[data-contact-field-input]'));
+
+  const syncContactFieldError = () => {
+    const selectedMethods = getSelectedContactMethods();
+    const hasEmptyValue = getContactFieldInputs().some((input) => !input.value.trim());
+
+    if (contactValueError) {
+      contactValueError.hidden = selectedMethods.length === 0 || !hasEmptyValue;
+    }
+  };
+
+  const syncPhoneValue = (input) => {
+    input.value = input.value.replace(/[^\d+()\s-]/g, '');
+  };
+
+  const syncPhoneValidity = (input, config) => {
+    const hasValue = Boolean(input.value.trim());
+    input.setCustomValidity(!hasValue || input.checkValidity() ? '' : config.invalidMessage || '');
+  };
+
+  const createContactField = (method, config) => {
+    const wrap = document.createElement('label');
+    wrap.className = 'step3-contact__field';
+    wrap.dataset.contactField = method;
+
+    const title = document.createElement('span');
+    title.className = 'step3-contact__field-title';
+    title.textContent = config.title;
+
+    const field = document.createElement('span');
+    field.className = 'step3-field';
+
+    const label = document.createElement('span');
+    label.className = 'step3-field__label';
+    label.textContent = config.label;
+
+    const input = document.createElement('input');
+    input.name = `contact_value_${method}`;
+    input.type = config.type;
+    input.placeholder = config.placeholder;
+    input.required = true;
+    input.dataset.contactFieldInput = method;
+
+    if (config.inputMode) {
+      input.inputMode = config.inputMode;
+    }
+
+    if (config.autoComplete) {
+      input.autocomplete = config.autoComplete;
+    }
+
+    if (config.pattern) {
+      input.pattern = config.pattern;
+    }
+
+    input.addEventListener('input', () => {
+      if (config.type === 'tel') {
+        syncPhoneValue(input);
+        syncPhoneValidity(input, config);
+      } else {
+        input.setCustomValidity('');
+      }
+
+      syncContactFieldError();
+    });
+
+    input.addEventListener('blur', () => {
+      if (config.type === 'tel') {
+        syncPhoneValidity(input, config);
+      }
+    });
+
+    field.append(label, input);
+    wrap.append(title, field);
+
+    return wrap;
+  };
 
   const syncContactMethodUI = () => {
-    const selectedMethod = getSelectedContactMethod();
-    const config = contactFieldConfig[selectedMethod];
+    const selectedMethods = getSelectedContactMethods();
 
     contactCards.forEach((card) => {
       const input = card.querySelector('input[type="checkbox"]');
@@ -353,68 +349,71 @@ function initStep3() {
     });
 
     if (selectedContactMethodInput) {
-      selectedContactMethodInput.value = selectedMethod;
+      selectedContactMethodInput.value = selectedMethods.join(', ');
     }
 
     if (contactMethodError) {
-      contactMethodError.hidden = Boolean(selectedMethod);
+      contactMethodError.hidden = selectedMethods.length > 0;
     }
 
-    if (!contactValueWrap || !contactValueInput || !contactValueLabel) {
+    if (!contactFields) {
       return;
     }
 
-    contactValueWrap.hidden = !config;
+    const existingFields = new Map(
+      Array.from(contactFields.querySelectorAll('[data-contact-field]')).map((field) => [field.dataset.contactField, field])
+    );
 
-    if (!config) {
-      contactValueInput.value = '';
-      contactValueInput.required = false;
-      contactValueInput.setCustomValidity('');
-      return;
-    }
+    selectedMethods.forEach((method) => {
+      if (existingFields.has(method)) {
+        existingFields.delete(method);
+        return;
+      }
 
-    contactValueLabel.textContent = config.label;
-    contactValueInput.placeholder = config.placeholder;
-    contactValueInput.type = config.type;
-    contactValueInput.required = true;
+      const config = contactFieldConfig[method];
+
+      if (!config) {
+        return;
+      }
+
+      contactFields.append(createContactField(method, config));
+    });
+
+    existingFields.forEach((field) => {
+      field.remove();
+    });
+
+    syncContactFieldError();
   };
 
   contactInputs.forEach((input) => {
     input.addEventListener('change', () => {
-      if (input.checked) {
-        contactInputs.forEach((otherInput) => {
-          if (otherInput !== input) {
-            otherInput.checked = false;
-          }
-        });
-      }
-
       syncContactMethodUI();
-
-      if (contactValueError) {
-        const hasValue = Boolean(contactValueInput?.value.trim());
-        contactValueError.hidden = !getSelectedContactMethod() || hasValue;
-      }
     });
-  });
-
-  contactValueInput?.addEventListener('input', () => {
-    const hasMethod = Boolean(getSelectedContactMethod());
-    const hasValue = Boolean(contactValueInput.value.trim());
-
-    contactValueInput.setCustomValidity(hasMethod && !hasValue ? 'Заполните контакт для выбранного способа связи.' : '');
-
-    if (contactValueError) {
-      contactValueError.hidden = !hasMethod || hasValue;
-    }
   });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const currentState = flow?.getState?.() ?? { service: '', tool: '' };
-    const selectedMethod = getSelectedContactMethod();
-    const hasContactValue = Boolean(contactValueInput?.value.trim());
+    const selectedMethods = getSelectedContactMethods();
+    const contactFieldInputs = getContactFieldInputs();
+
+    contactFieldInputs.forEach((input) => {
+      const config = contactFieldConfig[input.dataset.contactFieldInput];
+
+      if (config?.type === 'tel') {
+        syncPhoneValue(input);
+        syncPhoneValidity(input, config);
+      } else {
+        input.setCustomValidity('');
+      }
+    });
+
+    const hasAllContactValues =
+      selectedMethods.length > 0 &&
+      contactFieldInputs.length === selectedMethods.length &&
+      contactFieldInputs.every((input) => input.value.trim());
 
     if (!currentState.service) {
       scrollToSection('#services');
@@ -427,24 +426,20 @@ function initStep3() {
     }
 
     if (contactMethodError) {
-      contactMethodError.hidden = Boolean(selectedMethod);
-    }
-
-    if (contactValueInput) {
-      contactValueInput.setCustomValidity(selectedMethod && !hasContactValue ? 'Заполните контакт для выбранного способа связи.' : '');
+      contactMethodError.hidden = selectedMethods.length > 0;
     }
 
     if (contactValueError) {
-      contactValueError.hidden = !selectedMethod || hasContactValue;
+      contactValueError.hidden = selectedMethods.length === 0 || hasAllContactValues;
     }
 
-    const isValid = form.reportValidity() && Boolean(selectedMethod) && hasContactValue;
+    const isValid = form.reportValidity() && selectedMethods.length > 0 && hasAllContactValues;
 
     if (!isValid) {
-      if (!selectedMethod) {
+      if (selectedMethods.length === 0) {
         contactCards[0]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else if (!hasContactValue) {
-        contactValueInput?.focus();
+      } else if (!hasAllContactValues) {
+        contactFieldInputs.find((input) => !input.value.trim())?.focus();
       }
 
       return;
@@ -477,10 +472,6 @@ function initStep3() {
 
     if (contactValueError) {
       contactValueError.hidden = true;
-    }
-
-    if (contactValueInput) {
-      contactValueInput.setCustomValidity('');
     }
 
     syncContactMethodUI();

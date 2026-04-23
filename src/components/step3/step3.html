@@ -18,82 +18,11 @@
       </div>
     </div>
 
-    <form class="step3-form" data-step3-form novalidate>
-      <input type="hidden" name="selected_service" data-selected-service />
-      <input type="hidden" name="selected_tool" data-selected-tool />
-      <input type="hidden" name="contact_method" data-selected-contact-method />
-
-      <div class="step3-form__grid">
-        <label class="step3-field">
-          <span class="step3-field__label">Имя</span>
-          <input id="name" name="name" type="text" placeholder="Ваше имя" required />
-        </label>
-
-        <label class="step3-field">
-          <span class="step3-field__label">Email</span>
-          <input id="email" name="email" type="email" placeholder="example@mail.ru" required />
-        </label>
-      </div>
-
-      <div class="step3-contact">
-        <div class="step3-contact__label">Выберите способ связи</div>
-
-        <div class="step3-contact__options">
-          <label class="step3-contact-card" data-contact-card data-value="Телефон">
-            <input class="step3-contact-card__input" type="checkbox" name="contact_method_choice" value="Телефон" />
-            <span class="step3-contact-card__mark" aria-hidden="true"></span>
-            <span class="step3-contact-card__title">Телефон</span>
-          </label>
-
-          <label class="step3-contact-card" data-contact-card data-value="Telegram">
-            <input class="step3-contact-card__input" type="checkbox" name="contact_method_choice" value="Telegram" />
-            <span class="step3-contact-card__mark" aria-hidden="true"></span>
-            <span class="step3-contact-card__title">ТГ</span>
-          </label>
-
-          <label class="step3-contact-card" data-contact-card data-value="ВКонтакте">
-            <input class="step3-contact-card__input" type="checkbox" name="contact_method_choice" value="ВКонтакте" />
-            <span class="step3-contact-card__mark" aria-hidden="true"></span>
-            <span class="step3-contact-card__title">ВК</span>
-          </label>
-
-          <label class="step3-contact-card" data-contact-card data-value="MAX">
-            <input class="step3-contact-card__input" type="checkbox" name="contact_method_choice" value="MAX" />
-            <span class="step3-contact-card__mark" aria-hidden="true"></span>
-            <span class="step3-contact-card__title">MAX</span>
-          </label>
-        </div>
-
-        <p class="step3-form__hint" data-contact-method-error hidden>Выберите способ связи.</p>
-
-        <label class="step3-field step3-field--full" data-contact-value-wrap hidden>
-          <span class="step3-field__label" data-contact-value-label>Контакт для связи</span>
-          <input
-            id="contact-value"
-            name="contact_value"
-            type="text"
-            placeholder="Укажите контакт"
-            data-contact-value-input
-          />
-        </label>
-
-        <p class="step3-form__hint" data-contact-value-error hidden>Заполните контакт для выбранного способа связи.</p>
-      </div>
-
-      <label class="step3-checkbox">
-        <input type="checkbox" name="agreement" required />
-        <span class="step3-checkbox__box" aria-hidden="true"></span>
-        <span class="step3-checkbox__text">Я согласен на обработку персональных данных</span>
-      </label>
-
-      <button class="step3-form__submit" type="submit">Отправить заявку</button>
-    </form>
-
     <div class="step3-success" data-step3-success hidden>
       <div class="step3-success__kicker">Заявка отправлена</div>
       <h3 class="step3-success__title">Спасибо, мы получили ваши данные</h3>
       <p class="step3-success__text">
-        Команда GAVARDI свяжется с вами по указанному контакту. Если имеются вопросы, вы можете перейти к контактам.
+        Команда GAVARDI свяжется с вами по указанному контакту. Если есть вопросы, вы можете перейти к контактам.
       </p>
       <div class="step3-success__summary">
         <div class="step3-success__summary-item">
@@ -110,5 +39,62 @@
         <button class="step3-success__button" type="button" data-step3-reset>Оформить еще одну заявку</button>
       </div>
     </div>
+
+    <form class="step3-form" data-step3-form novalidate>
+      <input type="hidden" name="selected_service" data-selected-service />
+      <input type="hidden" name="selected_tool" data-selected-tool />
+      <input type="hidden" name="contact_method" data-selected-contact-method />
+
+      <div class="step3-form__grid step3-form__grid--single">
+        <label class="step3-field">
+          <span class="step3-field__label">Имя</span>
+          <input id="name" name="name" type="text" placeholder="Ваше имя" required />
+        </label>
+      </div>
+
+      <div class="step3-contact">
+        <div class="step3-contact__label">Выберите способ связи</div>
+
+        <div class="step3-contact__options">
+          <label class="step3-contact-card" data-contact-card data-value="phone">
+            <input class="step3-contact-card__input" type="checkbox" name="contact_method_choice" value="phone" />
+            <span class="step3-contact-card__mark" aria-hidden="true"></span>
+            <span class="step3-contact-card__title">Телефон</span>
+          </label>
+
+          <label class="step3-contact-card" data-contact-card data-value="telegram">
+            <input class="step3-contact-card__input" type="checkbox" name="contact_method_choice" value="telegram" />
+            <span class="step3-contact-card__mark" aria-hidden="true"></span>
+            <span class="step3-contact-card__title">ТГ</span>
+          </label>
+
+          <label class="step3-contact-card" data-contact-card data-value="vk">
+            <input class="step3-contact-card__input" type="checkbox" name="contact_method_choice" value="vk" />
+            <span class="step3-contact-card__mark" aria-hidden="true"></span>
+            <span class="step3-contact-card__title">ВК</span>
+          </label>
+
+          <label class="step3-contact-card" data-contact-card data-value="max">
+            <input class="step3-contact-card__input" type="checkbox" name="contact_method_choice" value="max" />
+            <span class="step3-contact-card__mark" aria-hidden="true"></span>
+            <span class="step3-contact-card__title">MAX</span>
+          </label>
+        </div>
+
+        <p class="step3-form__hint" data-contact-method-error hidden>Выберите хотя бы один способ связи.</p>
+
+        <div class="step3-contact__fields" data-contact-fields></div>
+
+        <p class="step3-form__hint" data-contact-value-error hidden>Заполните контакт для каждого выбранного способа связи.</p>
+      </div>
+
+      <label class="step3-checkbox">
+        <input type="checkbox" name="agreement" required />
+        <span class="step3-checkbox__box" aria-hidden="true"></span>
+        <span class="step3-checkbox__text">Я согласен на обработку персональных данных</span>
+      </label>
+
+      <button class="step3-form__submit" type="submit">Отправить заявку</button>
+    </form>
   </div>
 </section>

@@ -89,13 +89,14 @@
   gap: 18px;
 }
 
+.step3-form__grid--single {
+  grid-template-columns: 1fr;
+  max-width: 420px;
+}
+
 .step3-field {
   display: grid;
   gap: 8px;
-}
-
-.step3-field--full {
-  margin-top: 18px;
 }
 
 .step3-field__label,
@@ -128,6 +129,29 @@
 
 .step3-contact {
   margin-top: 24px;
+}
+
+.step3-contact__fields {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.step3-contact__field {
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  border-radius: 20px;
+}
+
+.step3-contact__field-title {
+  display: block;
+  margin-bottom: 12px;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .step3-contact__options {
@@ -371,6 +395,10 @@
     grid-template-columns: 1fr;
   }
 
+  .step3-form__grid--single {
+    max-width: none;
+  }
+
   .step3__lead {
     font-size: 17px;
   }
@@ -382,6 +410,10 @@
   .step3-contact-card {
     min-height: 54px;
     padding: 12px 14px;
+  }
+
+  .step3-contact__field {
+    padding: 16px;
   }
 
   .step3-success__actions {
