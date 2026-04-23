@@ -47,8 +47,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 280px;
-  padding: 28px;
+  min-height: 252px;
+  padding: 24px;
   background: linear-gradient(180deg, #f8fbff 0%, #e8f2ff 100%);
   border: 2px solid rgba(59, 130, 246, 0.08);
   border-radius: 28px;
@@ -56,11 +56,25 @@
   color: #0f172a;
   cursor: pointer;
   text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
 }
 
 .step1-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 24px 58px rgba(37, 99, 235, 0.18);
+}
+
+.step1-card:focus-visible,
+.step1-card:focus-within {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow:
+    0 0 0 4px rgba(37, 99, 235, 0.16),
+    0 24px 58px rgba(37, 99, 235, 0.18);
 }
 
 .step1-card.is-selected {
@@ -82,7 +96,7 @@
   justify-content: center;
   width: 52px;
   height: 52px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   border-radius: 18px;
   background: #dbeafe;
   color: #2563eb;
@@ -119,19 +133,63 @@
 
 .step1-card__title {
   margin-bottom: 10px;
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1.1;
   font-weight: 800;
 }
 
 .step1-card__text {
   color: #475569;
-  font-size: 16px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.step1-card__button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-width: 124px;
+  min-height: 42px;
+  margin-top: auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+}
+
+.step1-card.is-selected .step1-card__button {
+  background: #0f172a;
 }
 
 .step1-card--link {
-  cursor: pointer;
+  background:
+    radial-gradient(circle at top right, rgba(14, 165, 233, 0.24), transparent 36%),
+    linear-gradient(180deg, #f4fbff 0%, #dff4ff 100%);
+  border-color: rgba(14, 165, 233, 0.2);
+  box-shadow: 0 24px 60px rgba(14, 165, 233, 0.16);
+}
+
+.step1-card--link:hover {
+  box-shadow: 0 28px 64px rgba(14, 165, 233, 0.24);
+}
+
+.step1-card--link .step1-card__title {
+  color: #082f49;
+}
+
+.step1-card--link .step1-card__text {
+  color: #155e75;
+}
+
+.step1-card__button--link {
+  background: #0891b2;
+  box-shadow: 0 12px 24px rgba(8, 145, 178, 0.22);
 }
 
 @media (max-width: 900px) {
@@ -151,10 +209,33 @@
 
   .step1-card {
     min-height: auto;
-    padding: 24px;
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .step1-card__check,
+  .step1-card__arrow {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    font-size: 20px;
   }
 
   .step1-card__title {
-    font-size: 24px;
+    font-size: 21px;
+  }
+
+  .step1-card__text {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .step1-card__button {
+    min-width: 112px;
+    min-height: 38px;
+    margin-top: 18px;
+    padding: 9px 14px;
+    font-size: 13px;
   }
 }

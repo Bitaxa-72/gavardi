@@ -26,6 +26,10 @@ img {
   max-width: 100%;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 a,
 button {
   transition:
@@ -43,10 +47,6 @@ button:hover {
 
 #page-content {
   overflow: clip;
-}
-
-section[id] {
-  scroll-margin-top: var(--anchor-offset);
 }
 
 @media (max-width: 760px) {

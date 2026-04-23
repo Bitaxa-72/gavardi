@@ -94,7 +94,12 @@
   gap: 8px;
 }
 
-.step3-field__label {
+.step3-field--full {
+  margin-top: 18px;
+}
+
+.step3-field__label,
+.step3-contact__label {
   color: #0f172a;
   font-size: 14px;
   font-weight: 800;
@@ -121,8 +126,81 @@
   box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.15);
 }
 
+.step3-contact {
+  margin-top: 24px;
+}
+
+.step3-contact__options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.step3-contact-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 14px 16px;
+  background: #f8fbff;
+  border: 1px solid #cbd5e1;
+  border-radius: 18px;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.step3-contact-card:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+}
+
+.step3-contact-card.is-selected {
+  background: #dbeafe;
+  border-color: #2563eb;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+}
+
+.step3-contact-card__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.step3-contact-card__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #2563eb;
+  border-radius: 7px;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.step3-contact-card.is-selected .step3-contact-card__mark::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #2563eb;
+  border-radius: 3px;
+}
+
+.step3-contact-card__title {
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
 .step3-form__hint {
-  margin: 18px 0 0;
+  margin: 12px 0 0;
   color: #dc2626;
   font-size: 14px;
   font-weight: 600;
@@ -271,6 +349,12 @@
   margin-bottom: 20px;
 }
 
+@media (max-width: 900px) {
+  .step3-contact__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 760px) {
   .step3__inner {
     padding: 24px;
@@ -281,10 +365,7 @@
     padding: 22px;
   }
 
-  .step3-form__grid {
-    grid-template-columns: 1fr;
-  }
-
+  .step3-form__grid,
   .step3__summary,
   .step3-success__summary {
     grid-template-columns: 1fr;
@@ -292,6 +373,15 @@
 
   .step3__lead {
     font-size: 17px;
+  }
+
+  .step3-contact__options {
+    grid-template-columns: 1fr;
+  }
+
+  .step3-contact-card {
+    min-height: 54px;
+    padding: 12px 14px;
   }
 
   .step3-success__actions {

@@ -1,0 +1,569 @@
+:root {
+  --page-bg-start: #edf6ff;
+  --page-bg-end: #d7ebff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-on-dark: #f8fbff;
+  --text-muted-on-dark: rgba(248, 251, 255, 0.76);
+  --accent: #2563eb;
+  --accent-strong: #0f2749;
+  --accent-soft: #dbeafe;
+  --accent-soft-strong: #93c5fd;
+  --surface-start: #f8fbff;
+  --surface-end: #e8f2ff;
+  --surface-selected-start: #ffffff;
+  --surface-selected-end: #dbeafe;
+  --surface-border: rgba(37, 99, 235, 0.18);
+  --surface-shadow: rgba(37, 99, 235, 0.16);
+  --header-bg: rgba(7, 24, 49, 0.92);
+  --header-border: rgba(255, 255, 255, 0.12);
+  --header-text: #eff6ff;
+  --header-accent: #93c5fd;
+  --hero-overlay-start: rgb(5 20 43 / 0.92);
+  --hero-overlay-mid: rgb(13 74 145 / 0.84);
+  --hero-overlay-end: rgb(39 131 214 / 0.74);
+  --hero-base-start: #0f2749;
+  --hero-base-end: #0b4a8b;
+  --hero-glow-top: rgb(125 211 252 / 0.4);
+  --hero-glow-bottom: rgb(96 165 250 / 0.3);
+  --hero-panel-shell-start: rgb(255 255 255 / 0.22);
+  --hero-panel-shell-end: rgb(255 255 255 / 0.1);
+  --hero-panel-inner: rgb(8 22 44 / 0.64);
+  --hero-panel-step: rgb(255 255 255 / 0.05);
+  --hero-panel-step-accent-start: rgb(59 130 246 / 0.26);
+  --hero-panel-step-accent-end: rgb(37 99 235 / 0.16);
+  --hero-primary-btn-start: #ffffff;
+  --hero-primary-btn-end: #dbeafe;
+  --hero-primary-btn-text: #0b2a4d;
+  --hero-secondary-btn-bg: rgb(255 255 255 / 0.08);
+  --hero-secondary-btn-border: rgb(255 255 255 / 0.18);
+  --hero-stat-bg: rgb(255 255 255 / 0.08);
+  --hero-stat-border: rgb(255 255 255 / 0.12);
+  --contacts-bg-start: #06172d;
+  --contacts-bg-mid: #0b3d6d;
+  --contacts-bg-end: #1162a9;
+  --contacts-kicker: #93c5fd;
+  --contacts-card-bg: rgba(255, 255, 255, 0.14);
+  --contacts-card-border: rgba(255, 255, 255, 0.24);
+  --contacts-card-action-bg: rgba(147, 197, 253, 0.22);
+  --contacts-card-action-border: rgba(147, 197, 253, 0.36);
+}
+
+html[data-theme='sand'] {
+  --page-bg-start: #fcf7ee;
+  --page-bg-end: #f2e6d3;
+  --text-primary: #221711;
+  --text-secondary: #5f4b3d;
+  --text-on-dark: #fffaf5;
+  --text-muted-on-dark: rgba(255, 250, 245, 0.76);
+  --accent: #c2410c;
+  --accent-strong: #7c2d12;
+  --accent-soft: #ffedd5;
+  --accent-soft-strong: #fb923c;
+  --surface-start: #fffdf9;
+  --surface-end: #f7ecdd;
+  --surface-selected-start: #fff7ed;
+  --surface-selected-end: #fed7aa;
+  --surface-border: rgba(194, 65, 12, 0.22);
+  --surface-shadow: rgba(124, 45, 18, 0.18);
+  --header-bg: rgba(46, 28, 19, 0.94);
+  --header-text: #fff7ed;
+  --header-accent: #fdba74;
+  --hero-overlay-start: rgb(48 27 18 / 0.94);
+  --hero-overlay-mid: rgb(125 54 19 / 0.84);
+  --hero-overlay-end: rgb(234 88 12 / 0.68);
+  --hero-base-start: #3b1f14;
+  --hero-base-end: #9a3412;
+  --hero-glow-top: rgb(253 186 116 / 0.34);
+  --hero-glow-bottom: rgb(251 146 60 / 0.28);
+  --hero-panel-inner: rgb(42 23 16 / 0.78);
+  --hero-panel-step-accent-start: rgb(251 146 60 / 0.34);
+  --hero-panel-step-accent-end: rgb(194 65 12 / 0.18);
+  --hero-primary-btn-start: #fffaf0;
+  --hero-primary-btn-end: #fb923c;
+  --hero-primary-btn-text: #4a2f12;
+  --contacts-bg-start: #3b1f14;
+  --contacts-bg-mid: #9a3412;
+  --contacts-bg-end: #ea580c;
+  --contacts-kicker: #fdba74;
+  --contacts-card-bg: rgba(255, 255, 255, 0.16);
+  --contacts-card-border: rgba(255, 255, 255, 0.24);
+  --contacts-card-action-bg: rgba(251, 146, 60, 0.24);
+  --contacts-card-action-border: rgba(251, 146, 60, 0.38);
+}
+
+html[data-theme='forest'] {
+  --page-bg-start: #f2f7f2;
+  --page-bg-end: #dde9dc;
+  --text-primary: #102018;
+  --text-secondary: #425849;
+  --text-on-dark: #f7fcf8;
+  --text-muted-on-dark: rgba(247, 252, 248, 0.76);
+  --accent: #15803d;
+  --accent-strong: #14532d;
+  --accent-soft: #dcfce7;
+  --accent-soft-strong: #4ade80;
+  --surface-start: #f8fdf9;
+  --surface-end: #e5f2e8;
+  --surface-selected-start: #f0fdf4;
+  --surface-selected-end: #bbf7d0;
+  --surface-border: rgba(21, 128, 61, 0.22);
+  --surface-shadow: rgba(20, 83, 45, 0.18);
+  --header-bg: rgba(14, 39, 25, 0.94);
+  --header-text: #f0fdf4;
+  --header-accent: #4ade80;
+  --hero-overlay-start: rgb(12 36 22 / 0.94);
+  --hero-overlay-mid: rgb(22 101 52 / 0.84);
+  --hero-overlay-end: rgb(74 222 128 / 0.56);
+  --hero-base-start: #14532d;
+  --hero-base-end: #166534;
+  --hero-glow-top: rgb(134 239 172 / 0.3);
+  --hero-glow-bottom: rgb(74 222 128 / 0.24);
+  --hero-panel-inner: rgb(16 41 24 / 0.78);
+  --hero-panel-step-accent-start: rgb(74 222 128 / 0.28);
+  --hero-panel-step-accent-end: rgb(22 163 74 / 0.16);
+  --hero-primary-btn-start: #fefce8;
+  --hero-primary-btn-end: #bef264;
+  --hero-primary-btn-text: #31451c;
+  --contacts-bg-start: #14532d;
+  --contacts-bg-mid: #166534;
+  --contacts-bg-end: #16a34a;
+  --contacts-kicker: #86efac;
+  --contacts-card-bg: rgba(255, 255, 255, 0.16);
+  --contacts-card-border: rgba(255, 255, 255, 0.24);
+  --contacts-card-action-bg: rgba(74, 222, 128, 0.22);
+  --contacts-card-action-border: rgba(74, 222, 128, 0.36);
+}
+
+html[data-theme='graphite'] {
+  --page-bg-start: #f5f2ef;
+  --page-bg-end: #e2ddd8;
+  --text-primary: #1b1715;
+  --text-secondary: #554d49;
+  --text-on-dark: #fff8f5;
+  --text-muted-on-dark: rgba(255, 248, 245, 0.76);
+  --accent: #dc2626;
+  --accent-strong: #7f1d1d;
+  --accent-soft: #fee2e2;
+  --accent-soft-strong: #f87171;
+  --surface-start: #fffdfb;
+  --surface-end: #f3ebe6;
+  --surface-selected-start: #fff1f2;
+  --surface-selected-end: #fecaca;
+  --surface-border: rgba(220, 38, 38, 0.22);
+  --surface-shadow: rgba(127, 29, 29, 0.18);
+  --header-bg: rgba(25, 22, 21, 0.94);
+  --header-text: #fff7ed;
+  --header-accent: #fca5a5;
+  --hero-overlay-start: rgb(24 24 27 / 0.96);
+  --hero-overlay-mid: rgb(63 63 70 / 0.84);
+  --hero-overlay-end: rgb(220 38 38 / 0.52);
+  --hero-base-start: #18181b;
+  --hero-base-end: #3f3f46;
+  --hero-glow-top: rgb(248 113 113 / 0.26);
+  --hero-glow-bottom: rgb(220 38 38 / 0.22);
+  --hero-panel-inner: rgb(24 24 27 / 0.8);
+  --hero-panel-step-accent-start: rgb(248 113 113 / 0.24);
+  --hero-panel-step-accent-end: rgb(220 38 38 / 0.14);
+  --hero-primary-btn-start: #fff1f2;
+  --hero-primary-btn-end: #fca5a5;
+  --hero-primary-btn-text: #4c0519;
+  --contacts-bg-start: #18181b;
+  --contacts-bg-mid: #3f3f46;
+  --contacts-bg-end: #b91c1c;
+  --contacts-kicker: #fca5a5;
+  --contacts-card-bg: rgba(255, 255, 255, 0.16);
+  --contacts-card-border: rgba(255, 255, 255, 0.24);
+  --contacts-card-action-bg: rgba(248, 113, 113, 0.24);
+  --contacts-card-action-border: rgba(248, 113, 113, 0.38);
+}
+
+html[data-theme='ocean-contrast'] {
+  --page-bg-start: #eaf3ff;
+  --page-bg-end: #d2e6ff;
+  --text-primary: #0b1730;
+  --text-secondary: #425270;
+  --text-on-dark: #ffffff;
+  --text-muted-on-dark: rgba(255, 255, 255, 0.82);
+  --accent: #f59e0b;
+  --accent-strong: #b45309;
+  --accent-soft: #ffedd5;
+  --accent-soft-strong: #fdba74;
+  --surface-start: #ffffff;
+  --surface-end: #edf5ff;
+  --surface-selected-start: #fff7ed;
+  --surface-selected-end: #fed7aa;
+  --surface-border: rgba(11, 98, 189, 0.24);
+  --surface-shadow: rgba(15, 39, 73, 0.18);
+  --header-bg: rgba(6, 23, 45, 0.94);
+  --header-text: #f8fbff;
+  --header-accent: #fdba74;
+  --hero-overlay-start: rgb(4 18 40 / 0.95);
+  --hero-overlay-mid: rgb(9 52 108 / 0.9);
+  --hero-overlay-end: rgb(17 98 169 / 0.8);
+  --hero-base-start: #0a2244;
+  --hero-base-end: #0b4a8b;
+  --hero-glow-top: rgb(253 186 116 / 0.34);
+  --hero-glow-bottom: rgb(147 197 253 / 0.22);
+  --hero-panel-shell-start: rgb(255 255 255 / 0.26);
+  --hero-panel-shell-end: rgb(255 255 255 / 0.12);
+  --hero-panel-inner: rgb(7 20 43 / 0.8);
+  --hero-panel-step: rgb(255 255 255 / 0.07);
+  --hero-panel-step-accent-start: rgb(245 158 11 / 0.36);
+  --hero-panel-step-accent-end: rgb(251 191 36 / 0.18);
+  --hero-primary-btn-start: #fff7ed;
+  --hero-primary-btn-end: #fbbf24;
+  --hero-primary-btn-text: #4a2f12;
+  --hero-secondary-btn-bg: rgb(255 255 255 / 0.1);
+  --hero-secondary-btn-border: rgb(255 255 255 / 0.22);
+  --hero-stat-bg: rgb(255 255 255 / 0.1);
+  --hero-stat-border: rgb(255 255 255 / 0.18);
+  --contacts-bg-start: #05172f;
+  --contacts-bg-mid: #0b3d6d;
+  --contacts-bg-end: #0f5fa5;
+  --contacts-kicker: #fdba74;
+  --contacts-card-bg: rgba(255, 255, 255, 0.16);
+  --contacts-card-border: rgba(255, 255, 255, 0.26);
+  --contacts-card-action-bg: rgba(251, 191, 36, 0.22);
+  --contacts-card-action-border: rgba(251, 191, 36, 0.38);
+}
+
+body {
+  color: var(--text-primary);
+  background: linear-gradient(180deg, var(--page-bg-start) 0%, var(--page-bg-end) 100%);
+}
+
+.site-header {
+  background: var(--header-bg);
+  border-bottom-color: var(--header-border);
+}
+
+.site-header__nav a {
+  color: var(--header-text);
+}
+
+.site-header__nav a:nth-child(3),
+.site-header__nav a:nth-child(4) {
+  color: var(--header-accent);
+}
+
+.hero {
+  background:
+    linear-gradient(
+      135deg,
+      var(--hero-overlay-start) 0%,
+      var(--hero-overlay-mid) 55%,
+      var(--hero-overlay-end) 100%
+    ),
+    radial-gradient(circle at top right, rgb(255 255 255 / 0.16), transparent 34%),
+    linear-gradient(180deg, var(--hero-base-start) 0%, var(--hero-base-end) 100%);
+}
+
+.hero__glow--top {
+  background: radial-gradient(circle, var(--hero-glow-top) 0%, rgb(255 255 255 / 0) 68%);
+}
+
+.hero__glow--bottom {
+  background: radial-gradient(circle, var(--hero-glow-bottom) 0%, rgb(255 255 255 / 0) 68%);
+}
+
+.hero__content,
+.hero__panel-title,
+.hero__step-title {
+  color: var(--text-on-dark);
+}
+
+.hero__lead,
+.hero__stat-text,
+.hero__step-text {
+  color: var(--text-muted-on-dark);
+}
+
+.hero__panel-kicker,
+.hero__step-label,
+.hero__panel-badge {
+  color: var(--header-accent);
+}
+
+.hero__button--primary {
+  background: linear-gradient(135deg, var(--hero-primary-btn-start) 0%, var(--hero-primary-btn-end) 100%);
+  color: var(--hero-primary-btn-text);
+}
+
+.hero__button--secondary {
+  background: var(--hero-secondary-btn-bg);
+  border-color: var(--hero-secondary-btn-border);
+}
+
+.hero__stat {
+  background: var(--hero-stat-bg);
+  border-color: var(--hero-stat-border);
+}
+
+.hero__panel {
+  background: linear-gradient(180deg, var(--hero-panel-shell-start) 0%, var(--hero-panel-shell-end) 100%);
+}
+
+.hero__panel-inner {
+  background: var(--hero-panel-inner);
+}
+
+.hero__step {
+  background: var(--hero-panel-step);
+}
+
+.hero__step--accent {
+  background: linear-gradient(135deg, var(--hero-panel-step-accent-start) 0%, var(--hero-panel-step-accent-end) 100%);
+  border-color: var(--contacts-card-border);
+}
+
+.step1__kicker,
+.step2__kicker,
+.step3__kicker {
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+
+.step1__title,
+.step2__title,
+.step3__title,
+.step1-card__title,
+.step2-card__title,
+.step3-field__label,
+.step3-contact__label,
+.step3-contact-card__title,
+.step3-success__title,
+.step3__summary-value,
+.step3-success__summary-item strong {
+  color: var(--text-primary);
+}
+
+.step1__lead,
+.step2__lead,
+.step3__lead,
+.step1-card__text,
+.step3-success__text,
+.step3-checkbox__text {
+  color: var(--text-secondary);
+}
+
+.step1-card,
+.step2-card,
+.step3__inner {
+  background: linear-gradient(180deg, var(--surface-start) 0%, var(--surface-end) 100%);
+  border-color: var(--surface-border);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 20px 50px var(--surface-shadow);
+}
+
+.step1-card.is-selected,
+.step2-card.is-selected,
+.step3-contact-card.is-selected {
+  background: linear-gradient(180deg, var(--surface-selected-start) 0%, var(--surface-selected-end) 100%);
+  border-color: var(--accent);
+}
+
+.step1-card__number,
+.step2__selection,
+.step3__summary-label,
+.step3-success__summary-item span {
+  color: var(--accent);
+}
+
+.step1-card__check,
+.step2-card__check,
+.step1-card__arrow {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.step1-card__check::before,
+.step2-card__check::before,
+.step3-contact-card__mark,
+.step3-checkbox__box {
+  border-color: var(--accent);
+}
+
+.step1-card.is-selected .step1-card__check::before,
+.step2-card.is-selected .step2-card__check::before,
+.step3-contact-card.is-selected .step3-contact-card__mark::after,
+.step3-checkbox input:checked + .step3-checkbox__box::after {
+  background: var(--accent);
+}
+
+.step1-card__button,
+.step2-card__button,
+.step3-form__submit,
+.step3-success__link {
+  background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 100%);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.step1-card.is-selected .step1-card__button,
+.step2-card.is-selected .step2-card__button {
+  background: var(--accent-strong);
+}
+
+.step1-card--link {
+  background:
+    radial-gradient(circle at top right, rgb(255 255 255 / 0.18), transparent 36%),
+    linear-gradient(180deg, var(--surface-selected-start) 0%, var(--surface-selected-end) 100%);
+}
+
+.step1-card--link .step1-card__button--link {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+}
+
+.step2__selection,
+.step3__summary-item,
+.step3-success__summary-item,
+.step3-form,
+.step3-success,
+.step3-contact-card,
+.step3-field input {
+  border-color: var(--surface-border);
+}
+
+.step2__selection,
+.step3-form,
+.step3-success,
+.step3__summary-item,
+.step3-success__summary-item,
+.step3-contact-card,
+.step3-field input {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.step3-field input,
+.step3-contact-card {
+  color: var(--text-primary);
+}
+
+.step3-field input:focus {
+  border-color: var(--accent-soft-strong);
+}
+
+.step3-contact-card:hover {
+  border-color: var(--accent-soft-strong);
+}
+
+.contacts {
+  background: linear-gradient(135deg, var(--contacts-bg-start) 0%, var(--contacts-bg-mid) 50%, var(--contacts-bg-end) 100%);
+}
+
+.contacts__kicker,
+.contacts-card__label {
+  color: var(--contacts-kicker);
+  border-left-color: var(--contacts-kicker);
+}
+
+.contacts__lead,
+.contacts-card__text,
+.contacts__brand-text,
+.contacts__meta {
+  color: var(--text-muted-on-dark);
+}
+
+.contacts-card {
+  background: var(--contacts-card-bg);
+  border-color: var(--contacts-card-border);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 18px 40px rgba(2, 6, 23, 0.2);
+}
+
+.contacts-card__action {
+  background: var(--contacts-card-action-bg);
+  border-color: var(--contacts-card-action-border);
+}
+
+.theme-switcher {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1300;
+  width: min(320px, calc(100vw - 24px));
+  padding: 14px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(14px);
+  color: #fff;
+}
+
+.theme-switcher__title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.theme-switcher__text {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.theme-switcher__list {
+  display: grid;
+  gap: 8px;
+}
+
+.theme-switcher__option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.theme-switcher__option.is-active {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.theme-switcher__swatches {
+  display: flex;
+  gap: 4px;
+}
+
+.theme-switcher__swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.theme-switcher__label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.theme-switcher__tick {
+  font-size: 14px;
+  opacity: 0;
+}
+
+.theme-switcher__option.is-active .theme-switcher__tick {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .theme-switcher {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+    padding: 12px;
+  }
+}

@@ -5,6 +5,7 @@ import './components/step1/step1.css';
 import './components/step2/step2.css';
 import './components/step3/step3.css';
 import './components/contacts/contacts.css';
+import './theme.css';
 
 import headerTemplate from './components/header/header.html?raw';
 import heroTemplate from './components/hero/hero.html?raw';
@@ -30,6 +31,108 @@ load('#step2-slot', step2Template);
 load('#step3-slot', step3Template);
 load('#contacts-slot', contactsTemplate);
 
+function initThemeSwitcher() {
+  const themes = [
+    {
+      id: 'ocean',
+      label: 'Вариант 1',
+      swatches: ['#0f2749', '#1162a9', '#dbeafe'],
+    },
+    {
+      id: 'sand',
+      label: 'Вариант 2',
+      swatches: ['#7c2d12', '#ea580c', '#fb923c'],
+    },
+    {
+      id: 'forest',
+      label: 'Вариант 3',
+      swatches: ['#14532d', '#16a34a', '#bef264'],
+    },
+    {
+      id: 'graphite',
+      label: 'Вариант 4',
+      swatches: ['#18181b', '#3f3f46', '#dc2626'],
+    },
+    {
+      id: 'ocean-contrast',
+      label: 'Вариант 5',
+      swatches: ['#0a2244', '#0f5fa5', '#f59e0b'],
+    },
+  ];
+
+  const storageKey = 'gavardi-theme';
+  const root = document.documentElement;
+  const savedTheme = window.localStorage.getItem(storageKey);
+  const initialTheme = themes.some((theme) => theme.id === savedTheme) ? savedTheme : 'ocean';
+
+  const switcher = document.createElement('aside');
+  switcher.className = 'theme-switcher';
+  switcher.innerHTML = `
+    <div class="theme-switcher__title">Варианты</div>
+    <p class="theme-switcher__text">Можно быстро переключать и смотреть, где контраст и читаемость лучше.</p>
+    <div class="theme-switcher__list">
+      ${themes
+        .map(
+          (theme) => `
+            <button class="theme-switcher__option" type="button" data-theme-option="${theme.id}">
+              <span class="theme-switcher__swatches">
+                ${theme.swatches
+                  .map((color) => `<span class="theme-switcher__swatch" style="background:${color}"></span>`)
+                  .join('')}
+              </span>
+              <span class="theme-switcher__label">${theme.label}</span>
+              <span class="theme-switcher__tick">Выбрано</span>
+            </button>
+          `
+        )
+        .join('')}
+    </div>
+  `;
+
+  const applyTheme = (themeId) => {
+    root.dataset.theme = themeId;
+    window.localStorage.setItem(storageKey, themeId);
+
+    switcher.querySelectorAll('[data-theme-option]').forEach((button) => {
+      button.classList.toggle('is-active', button.getAttribute('data-theme-option') === themeId);
+    });
+  };
+
+  switcher.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-theme-option]');
+
+    if (!button) {
+      return;
+    }
+
+    applyTheme(button.getAttribute('data-theme-option'));
+  });
+
+  document.body.append(switcher);
+  applyTheme(initialTheme);
+}
+
+function initAnchorOffset() {
+  const root = document.documentElement;
+  const header = document.querySelector('.site-header');
+
+  if (!root || !header) {
+    return;
+  }
+
+  const syncAnchorOffset = () => {
+    root.style.setProperty('--anchor-offset', `${header.getBoundingClientRect().height}px`);
+  };
+
+  syncAnchorOffset();
+  window.addEventListener('resize', syncAnchorOffset);
+
+  if ('ResizeObserver' in window) {
+    const resizeObserver = new ResizeObserver(syncAnchorOffset);
+    resizeObserver.observe(header);
+  }
+}
+
 function scrollToSection(selector) {
   document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -50,6 +153,7 @@ function initSingleSelect(cardSelector, onChange) {
     };
 
     syncState();
+
     input.addEventListener('change', () => {
       if (input.checked) {
         inputs.forEach((otherInput) => {
@@ -90,9 +194,8 @@ function initFlow() {
     step3?.classList.toggle('is-locked', !(hasService && hasTool));
 
     if (step2Selection) {
-      step2Selection.textContent = hasService
-        ? `Вы выбрали услугу: ${state.service}`
-        : 'Сначала выберите услугу на первом шаге.';
+      step2Selection.hidden = hasService;
+      step2Selection.textContent = 'Сначала выберите услугу на первом шаге.';
     }
 
     if (serviceOutput) {
@@ -183,40 +286,115 @@ function initStep3() {
     return;
   }
 
-  const phoneInput = form.querySelector('#phone');
-  const messengerInput = form.querySelector('#messenger');
-  const contactError = form.querySelector('[data-contact-error]');
+  const contactCards = form.querySelectorAll('[data-contact-card]');
+  const contactInputs = Array.from(form.querySelectorAll('[data-contact-card] input[type="checkbox"]'));
+  const contactMethodError = form.querySelector('[data-contact-method-error]');
+  const contactValueError = form.querySelector('[data-contact-value-error]');
+  const contactValueWrap = form.querySelector('[data-contact-value-wrap]');
+  const contactValueLabel = form.querySelector('[data-contact-value-label]');
+  const contactValueInput = form.querySelector('[data-contact-value-input]');
+  const selectedContactMethodInput = form.querySelector('[data-selected-contact-method]');
   const resetButton = success.querySelector('[data-step3-reset]');
   const selectedServiceInput = form.querySelector('[data-selected-service]');
   const selectedToolInput = form.querySelector('[data-selected-tool]');
 
-  const updateContactError = () => {
-    const hasPhone = phoneInput?.value.trim();
-    const hasMessenger = messengerInput?.value.trim();
-    const isValid = Boolean(hasPhone || hasMessenger);
-
-    if (contactError) {
-      contactError.hidden = isValid;
-    }
-
-    if (phoneInput) {
-      phoneInput.setCustomValidity(isValid ? '' : 'Укажите телефон или мессенджер для связи.');
-    }
-
-    if (messengerInput) {
-      messengerInput.setCustomValidity(isValid ? '' : 'Укажите телефон или мессенджер для связи.');
-    }
-
-    return isValid;
+  const contactFieldConfig = {
+    Телефон: {
+      label: 'Номер телефона',
+      placeholder: '+7 (999) 123-45-67',
+      type: 'tel',
+    },
+    Telegram: {
+      label: 'Контакт в Telegram',
+      placeholder: '@username, номер или ссылка',
+      type: 'text',
+    },
+    ВКонтакте: {
+      label: 'Контакт во ВКонтакте',
+      placeholder: 'Ссылка на ваш профиль',
+      type: 'text',
+    },
+    MAX: {
+      label: 'Номер телефона для MAX',
+      placeholder: '+7 (999) 123-45-67',
+      type: 'tel',
+    },
   };
 
-  phoneInput?.addEventListener('input', updateContactError);
-  messengerInput?.addEventListener('input', updateContactError);
+  const getSelectedContactMethod = () => contactInputs.find((input) => input.checked)?.value || '';
+
+  const syncContactMethodUI = () => {
+    const selectedMethod = getSelectedContactMethod();
+    const config = contactFieldConfig[selectedMethod];
+
+    contactCards.forEach((card) => {
+      const input = card.querySelector('input[type="checkbox"]');
+      card.classList.toggle('is-selected', Boolean(input?.checked));
+    });
+
+    if (selectedContactMethodInput) {
+      selectedContactMethodInput.value = selectedMethod;
+    }
+
+    if (contactMethodError) {
+      contactMethodError.hidden = Boolean(selectedMethod);
+    }
+
+    if (!contactValueWrap || !contactValueInput || !contactValueLabel) {
+      return;
+    }
+
+    contactValueWrap.hidden = !config;
+
+    if (!config) {
+      contactValueInput.value = '';
+      contactValueInput.required = false;
+      contactValueInput.setCustomValidity('');
+      return;
+    }
+
+    contactValueLabel.textContent = config.label;
+    contactValueInput.placeholder = config.placeholder;
+    contactValueInput.type = config.type;
+    contactValueInput.required = true;
+  };
+
+  contactInputs.forEach((input) => {
+    input.addEventListener('change', () => {
+      if (input.checked) {
+        contactInputs.forEach((otherInput) => {
+          if (otherInput !== input) {
+            otherInput.checked = false;
+          }
+        });
+      }
+
+      syncContactMethodUI();
+
+      if (contactValueError) {
+        const hasValue = Boolean(contactValueInput?.value.trim());
+        contactValueError.hidden = !getSelectedContactMethod() || hasValue;
+      }
+    });
+  });
+
+  contactValueInput?.addEventListener('input', () => {
+    const hasMethod = Boolean(getSelectedContactMethod());
+    const hasValue = Boolean(contactValueInput.value.trim());
+
+    contactValueInput.setCustomValidity(hasMethod && !hasValue ? 'Заполните контакт для выбранного способа связи.' : '');
+
+    if (contactValueError) {
+      contactValueError.hidden = !hasMethod || hasValue;
+    }
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const currentState = flow?.getState?.() ?? { service: '', tool: '' };
+    const selectedMethod = getSelectedContactMethod();
+    const hasContactValue = Boolean(contactValueInput?.value.trim());
 
     if (!currentState.service) {
       scrollToSection('#services');
@@ -228,12 +406,25 @@ function initStep3() {
       return;
     }
 
-    const hasContact = updateContactError();
-    const isValid = form.reportValidity() && hasContact;
+    if (contactMethodError) {
+      contactMethodError.hidden = Boolean(selectedMethod);
+    }
+
+    if (contactValueInput) {
+      contactValueInput.setCustomValidity(selectedMethod && !hasContactValue ? 'Заполните контакт для выбранного способа связи.' : '');
+    }
+
+    if (contactValueError) {
+      contactValueError.hidden = !selectedMethod || hasContactValue;
+    }
+
+    const isValid = form.reportValidity() && Boolean(selectedMethod) && hasContactValue;
 
     if (!isValid) {
-      if (!hasContact) {
-        phoneInput?.focus();
+      if (!selectedMethod) {
+        contactCards[0]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (!hasContactValue) {
+        contactValueInput?.focus();
       }
 
       return;
@@ -255,13 +446,34 @@ function initStep3() {
 
   resetButton?.addEventListener('click', () => {
     form.reset();
-    updateContactError();
+
+    contactInputs.forEach((input) => {
+      input.checked = false;
+    });
+
+    if (contactMethodError) {
+      contactMethodError.hidden = true;
+    }
+
+    if (contactValueError) {
+      contactValueError.hidden = true;
+    }
+
+    if (contactValueInput) {
+      contactValueInput.setCustomValidity('');
+    }
+
+    syncContactMethodUI();
     form.hidden = false;
     success.hidden = true;
     section.classList.remove('is-success');
     flow?.resetAll?.();
     scrollToSection('#services');
   });
+
+  syncContactMethodUI();
 }
 
+initAnchorOffset();
+initThemeSwitcher();
 initStep3();
