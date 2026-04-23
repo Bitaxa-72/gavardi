@@ -493,6 +493,36 @@ body {
   color: #fff;
 }
 
+.theme-switcher__toggle {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.theme-switcher__toggle-label {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.theme-switcher__toggle-icon {
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+
+.theme-switcher.is-open .theme-switcher__toggle-icon {
+  transform: rotate(180deg);
+}
+
 .theme-switcher__title {
   margin: 0 0 6px;
   font-size: 14px;
@@ -565,5 +595,18 @@ body {
     bottom: 12px;
     width: calc(100vw - 24px);
     padding: 12px;
+  }
+
+  .theme-switcher__toggle {
+    display: flex;
+  }
+
+  .theme-switcher__panel {
+    display: none;
+    padding-top: 10px;
+  }
+
+  .theme-switcher.is-open .theme-switcher__panel {
+    display: block;
   }
 }

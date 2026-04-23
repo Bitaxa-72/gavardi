@@ -68,26 +68,34 @@ function initThemeSwitcher() {
   const switcher = document.createElement('aside');
   switcher.className = 'theme-switcher';
   switcher.innerHTML = `
-    <div class="theme-switcher__title">Варианты</div>
-    <p class="theme-switcher__text">Можно быстро переключать и смотреть, где контраст и читаемость лучше.</p>
-    <div class="theme-switcher__list">
-      ${themes
-        .map(
-          (theme) => `
-            <button class="theme-switcher__option" type="button" data-theme-option="${theme.id}">
-              <span class="theme-switcher__swatches">
-                ${theme.swatches
-                  .map((color) => `<span class="theme-switcher__swatch" style="background:${color}"></span>`)
-                  .join('')}
-              </span>
-              <span class="theme-switcher__label">${theme.label}</span>
-              <span class="theme-switcher__tick">Выбрано</span>
-            </button>
-          `
-        )
-        .join('')}
+    <button class="theme-switcher__toggle" type="button" data-theme-toggle aria-expanded="false">
+      <span class="theme-switcher__toggle-label">Варианты</span>
+      <span class="theme-switcher__toggle-icon">▾</span>
+    </button>
+    <div class="theme-switcher__panel" data-theme-panel>
+      <div class="theme-switcher__title">Варианты</div>
+      <p class="theme-switcher__text">Можно быстро переключать и смотреть, где контраст и читаемость лучше.</p>
+      <div class="theme-switcher__list">
+        ${themes
+          .map(
+            (theme) => `
+              <button class="theme-switcher__option" type="button" data-theme-option="${theme.id}">
+                <span class="theme-switcher__swatches">
+                  ${theme.swatches
+                    .map((color) => `<span class="theme-switcher__swatch" style="background:${color}"></span>`)
+                    .join('')}
+                </span>
+                <span class="theme-switcher__label">${theme.label}</span>
+                <span class="theme-switcher__tick">Выбрано</span>
+              </button>
+            `
+          )
+          .join('')}
+      </div>
     </div>
   `;
+
+  const toggleButton = switcher.querySelector('[data-theme-toggle]');
 
   const applyTheme = (themeId) => {
     root.dataset.theme = themeId;
@@ -99,13 +107,25 @@ function initThemeSwitcher() {
   };
 
   switcher.addEventListener('click', (event) => {
+    const toggle = event.target.closest('[data-theme-toggle]');
     const button = event.target.closest('[data-theme-option]');
+
+    if (toggle) {
+      const isExpanded = switcher.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(isExpanded));
+      return;
+    }
 
     if (!button) {
       return;
     }
 
     applyTheme(button.getAttribute('data-theme-option'));
+
+    if (window.innerWidth <= 760 && toggleButton) {
+      switcher.classList.remove('is-open');
+      toggleButton.setAttribute('aria-expanded', 'false');
+    }
   });
 
   document.body.append(switcher);
